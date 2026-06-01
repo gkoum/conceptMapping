@@ -1,0 +1,297 @@
+@prefix ronja: <https://example.org/ronja/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dpv: <https://w3id.org/dpv#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ronja: a owl:Ontology ;
+  dcterms:title "Ronja lifecycle metadata application ontology draft" ;
+  dcterms:description "Draft ontology profile derived from ronja.schema.archive.yaml. Mappings are preliminary and should be validated with domain experts before being treated as equivalence assertions." .
+
+ronja:Project a owl:Class ;
+  rdfs:label "Project" ;
+  rdfs:comment "A scientific project that produces or reuses data, manages processing results, and may lead to publications." ;
+  rdfs:subClassOf schema:ResearchProject ;
+  skos:closeMatch prov:Plan .
+
+ronja:ResearcherRole a owl:Class ;
+  rdfs:label "Researcher role" ;
+  rdfs:comment "A researcher participating in a project, including responsibility, contact, and contract/end-date information." ;
+  rdfs:subClassOf prov:Agent ;
+  skos:closeMatch schema:Person .
+
+ronja:Subject a owl:Class ;
+  rdfs:label "Subject" ;
+  rdfs:comment "A study subject or specimen associated with data acquisition. The exact scope needs domain clarification." ;
+  rdfs:subClassOf prov:Entity .
+
+ronja:Dataset a owl:Class ;
+  rdfs:label "Dataset" ;
+  rdfs:comment "A dataset acquired, reused, processed, archived, or published within the project lifecycle." ;
+  rdfs:subClassOf dcat:Dataset, prov:Entity ;
+  skos:closeMatch schema:Dataset .
+
+ronja:ProcessingActivity a owl:Class ;
+  rdfs:label "Processing activity" ;
+  rdfs:comment "A data generation or processing workflow, including scripts, software, commands, source data, and derived outputs." ;
+  rdfs:subClassOf prov:Activity .
+
+ronja:DataLifecycleRecord a owl:Class ;
+  rdfs:label "Data lifecycle record" ;
+  rdfs:comment "A record describing processing, storage, archive, preview, and traceability information for datasets." ;
+  rdfs:subClassOf prov:Entity .
+
+ronja:Publication a owl:Class ;
+  rdfs:label "Publication" ;
+  rdfs:comment "A scientific publication or communication related to a project or dataset, including papers, posters, presentations, and reports." ;
+  rdfs:subClassOf schema:CreativeWork .
+
+ronja:hasResearcherRole a owl:ObjectProperty ;
+  rdfs:label "has researcher role" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range ronja:ResearcherRole ;
+  rdfs:subPropertyOf schema:contributor .
+
+ronja:hasDataset a owl:ObjectProperty ;
+  rdfs:label "has dataset" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range ronja:Dataset ;
+  rdfs:subPropertyOf dcterms:hasPart .
+
+ronja:hasSubject a owl:ObjectProperty ;
+  rdfs:label "has subject" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range ronja:Subject .
+
+ronja:hasLifecycleRecord a owl:ObjectProperty ;
+  rdfs:label "has lifecycle record" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range ronja:DataLifecycleRecord ;
+  rdfs:subPropertyOf dcterms:provenance .
+
+ronja:referencesDataset a owl:ObjectProperty ;
+  rdfs:label "references dataset" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range ronja:Dataset ;
+  rdfs:subPropertyOf dcterms:references .
+
+ronja:projectTitle a owl:DatatypeProperty ;
+  rdfs:label "project title" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Records the title of the project. This title does not necessarily correspond to the title of an associated publication." ;
+  rdfs:subPropertyOf dcterms:title ;
+  skos:closeMatch schema:name .
+
+ronja:projectDescription a owl:DatatypeProperty ;
+  rdfs:label "project description" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Provides an overview of the project's scientific background, objectives, and scope." ;
+  rdfs:subPropertyOf dcterms:description ;
+  skos:closeMatch schema:description .
+
+ronja:projectIdentifier a owl:DatatypeProperty ;
+  rdfs:label "project identifier" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Contains the unique project identifier assigned internally by the institute during project registration." ;
+  rdfs:subPropertyOf dcterms:identifier ;
+  skos:closeMatch schema:identifier .
+
+ronja:projectProposal a owl:ObjectProperty ;
+  rdfs:label "project proposal" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range schema:CreativeWork ;
+  rdfs:comment "Contains or links to the original project proposal outlining the research objectives, hypotheses, and planned methodology." ;
+  rdfs:subPropertyOf dcterms:hasPart ;
+  skos:closeMatch prov:Plan .
+
+ronja:consentInformation a owl:ObjectProperty ;
+  rdfs:label "consent information" ;
+  rdfs:domain ronja:Project ;
+  rdfs:comment "Describes participant consent related to collection, processing, and storage of personal and sensitive data for scientific purposes." ;
+  skos:closeMatch dpv:Consent .
+
+ronja:ethicsApproval a owl:DatatypeProperty ;
+  rdfs:label "ethics approval" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Documents information on ethics approval for the study, including approval by the responsible ethics committee." .
+
+ronja:requiredAttributes a owl:DatatypeProperty ;
+  rdfs:label "required attributes" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Lists participant characteristics considered relevant for study interpretation and analysis." ;
+  skos:closeMatch schema:variableMeasured .
+
+ronja:notesWikiPages a owl:ObjectProperty ;
+  rdfs:label "notes wiki pages" ;
+  rdfs:domain ronja:Project ;
+  rdfs:range schema:CreativeWork ;
+  rdfs:comment "References wiki pages associated with the project, including notes, ideas, and ongoing documentation." ;
+  rdfs:subPropertyOf dcterms:relation .
+
+ronja:researcher a owl:ObjectProperty ;
+  rdfs:label "researcher" ;
+  rdfs:domain ronja:ResearcherRole ;
+  rdfs:range schema:Person ;
+  rdfs:comment "Contains information about researchers involved in the project, such as names and associated roles or responsibilities." ;
+  skos:closeMatch prov:wasAssociatedWith .
+
+ronja:contact a owl:ObjectProperty ;
+  rdfs:label "contact" ;
+  rdfs:domain ronja:ResearcherRole ;
+  rdfs:range vcard:Kind ;
+  rdfs:comment "Contains contact information for responsible researchers associated with the project." ;
+  skos:closeMatch schema:contactPoint .
+
+ronja:timeUntilLeaving a owl:ObjectProperty ;
+  rdfs:label "time until leaving" ;
+  rdfs:domain ronja:ResearcherRole ;
+  rdfs:range time:TemporalEntity ;
+  rdfs:comment "Records the duration and end date of the researcher's contract associated with the project." ;
+  skos:closeMatch schema:endDate .
+
+ronja:subjectLabel a owl:DatatypeProperty ;
+  rdfs:label "subject label" ;
+  rdfs:domain ronja:Subject ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Original schema description is undefined; clarify whether this denotes a human participant, specimen, or both." .
+
+ronja:consentStatus a owl:ObjectProperty ;
+  rdfs:label "consent status" ;
+  rdfs:domain ronja:Subject ;
+  rdfs:comment "Documents the consent framework for use of participant data." ;
+  skos:closeMatch dpv:ConsentStatus .
+
+ronja:datasetTimestamp a owl:DatatypeProperty ;
+  rdfs:label "dataset timestamp" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range xsd:dateTime ;
+  rdfs:comment "Records the date and time associated with creation or acquisition of the dataset." ;
+  rdfs:subPropertyOf dcterms:created ;
+  skos:closeMatch prov:generatedAtTime, schema:dateCreated .
+
+ronja:otherKeys a owl:DatatypeProperty ;
+  rdfs:label "other keys" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Lists additional identifiers associated with the dataset or project beyond the primary key." ;
+  rdfs:subPropertyOf dcterms:identifier .
+
+ronja:automaticallyGeneratedMetadata a owl:DatatypeProperty ;
+  rdfs:label "automatically generated metadata" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Documents metadata automatically recorded during data acquisition, including MRI scanner parameters and system configuration." .
+
+ronja:attributesOfSpecimen a owl:DatatypeProperty ;
+  rdfs:label "attributes of specimen" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Documents characteristics and recorded attribute values of the individual subject or specimen." ;
+  skos:closeMatch schema:variableMeasured .
+
+ronja:referencesProject a owl:ObjectProperty ;
+  rdfs:label "references project" ;
+  rdfs:domain ronja:Dataset ;
+  rdfs:range ronja:Project ;
+  rdfs:comment "Documents links between this dataset and associated project entries." ;
+  rdfs:subPropertyOf dcterms:isPartOf .
+
+ronja:processingInformation a owl:ObjectProperty ;
+  rdfs:label "processing information" ;
+  rdfs:domain ronja:DataLifecycleRecord ;
+  rdfs:range ronja:ProcessingActivity ;
+  rdfs:comment "Documents data generation and processing workflows, including scripts, software, command-line inputs, and source data." ;
+  skos:closeMatch prov:wasGeneratedBy .
+
+ronja:processingWikiPage a owl:ObjectProperty ;
+  rdfs:label "processing wiki page" ;
+  rdfs:domain ronja:DataLifecycleRecord ;
+  rdfs:range schema:CreativeWork ;
+  rdfs:comment "References wiki pages containing additional information on data generation and processing workflows." ;
+  rdfs:subPropertyOf dcterms:relation ;
+  skos:closeMatch prov:wasInformedBy .
+
+ronja:processingDatasets a owl:ObjectProperty ;
+  rdfs:label "processing datasets" ;
+  rdfs:domain ronja:ProcessingActivity ;
+  rdfs:range ronja:Dataset ;
+  rdfs:comment "Documents datasets associated with processing and generation workflows, including source, intermediate, and derived datasets." ;
+  skos:closeMatch prov:used, prov:wasDerivedFrom .
+
+ronja:storageAndArchive a owl:DatatypeProperty ;
+  rdfs:label "storage and archive" ;
+  rdfs:domain ronja:DataLifecycleRecord ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Provides information on storage systems, archival procedures, and long-term preservation of the dataset." ;
+  skos:closeMatch dcterms:accessRights, dcterms:provenance .
+
+ronja:defaultPreview a owl:ObjectProperty ;
+  rdfs:label "default preview" ;
+  rdfs:domain ronja:DataLifecycleRecord ;
+  rdfs:range schema:MediaObject ;
+  rdfs:comment "Defines the default visual representation of the dataset, such as thumbnails, figures, charts, images, or 3D volume previews." ;
+  skos:closeMatch schema:thumbnail, schema:image .
+
+ronja:document a owl:ObjectProperty ;
+  rdfs:label "document" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range schema:CreativeWork ;
+  rdfs:comment "Provides references to publications related to the project or dataset." ;
+  rdfs:subPropertyOf dcterms:relation .
+
+ronja:documentType a owl:DatatypeProperty ;
+  rdfs:label "document type" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Classifies the referenced document according to publication or dissemination format." ;
+  rdfs:subPropertyOf dcterms:type ;
+  skos:closeMatch schema:genre .
+
+ronja:metadataOfDocument a owl:DatatypeProperty ;
+  rdfs:label "metadata of document" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Provides standard bibliographic metadata for the referenced document, including authors, year, venue, publisher, DOI, and related details." ;
+  skos:closeMatch dcterms:bibliographicCitation .
+
+ronja:frozenPublishedDataset a owl:ObjectProperty ;
+  rdfs:label "frozen published dataset" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range ronja:Dataset ;
+  rdfs:comment "Provides the final frozen read-only version of the dataset used for publication and assigns a DOI for persistent identification." ;
+  skos:closeMatch schema:version, dcterms:identifier .
+
+ronja:methodsApplied a owl:ObjectProperty ;
+  rdfs:label "methods applied" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range ronja:ProcessingActivity ;
+  rdfs:comment "Provides details on methods used, including software, programs, protocols, operating systems, and version information." ;
+  skos:closeMatch prov:wasGeneratedBy .
+
+ronja:accessLimitations a owl:DatatypeProperty ;
+  rdfs:label "access limitations" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Contains information on access conditions and limitations for the publication, dataset, and supplementary material." ;
+  rdfs:subPropertyOf dcterms:accessRights ;
+  skos:closeMatch schema:conditionsOfAccess .
+
+ronja:funding a owl:DatatypeProperty ;
+  rdfs:label "funding" ;
+  rdfs:domain ronja:Publication ;
+  rdfs:range xsd:string ;
+  rdfs:comment "Provides information on financial support, grants, funding agencies, grant numbers, and acknowledgements." ;
+  skos:closeMatch schema:funding, schema:funder .
